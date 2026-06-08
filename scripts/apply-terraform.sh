@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-# shellcheck source=lib/load-env.sh
+# shellcheck source=scripts/lib/load-env.sh
 source "${ROOT}/scripts/lib/load-env.sh"
 load_cloudflare_env
 cd "$ROOT"

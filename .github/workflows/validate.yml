@@ -27,7 +27,7 @@ jobs:
       - name: Pre-commit
         run: pre-commit run --all-files
       - name: Shellcheck
-        run: shellcheck scripts/*.sh
+        run: shellcheck scripts/*.sh scripts/lib/*.sh
 
   python-tests:
     name: Python tests (>80% coverage)

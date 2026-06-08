@@ -16,10 +16,6 @@ while IFS= read -r path; do
         blocked=1
       fi
       ;;
-    .env.cloudflare)
-      echo "pre-commit: refuse to commit $path (use .env.cloudflare.example)"
-      blocked=1
-      ;;
     wrangler.jsonc)
       echo "pre-commit: refuse to commit $path"
       blocked=1

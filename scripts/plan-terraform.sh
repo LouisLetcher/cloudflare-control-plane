@@ -6,7 +6,7 @@ cd "$ROOT"
 
 AUTO_APPROVE="${AUTO_APPROVE:-0}"
 
-# shellcheck source=lib/load-env.sh
+# shellcheck source=scripts/lib/load-env.sh
 source "${ROOT}/scripts/lib/load-env.sh"
 load_cloudflare_env
 
