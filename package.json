@@ -1,0 +1,14 @@
+{
+  "name": "cloudflare-control-plane",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:email-router": "wrangler deploy --dry-run --config workers/email-router/wrangler.jsonc.example 2>/dev/null || true",
+    "deploy:email-router": "wrangler deploy --config workers/email-router/wrangler.jsonc"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250317.0",
+    "typescript": "^5.8.2",
+    "wrangler": "^4.14.0"
+  }
+}

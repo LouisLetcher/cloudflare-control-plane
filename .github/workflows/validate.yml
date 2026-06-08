@@ -1,0 +1,80 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+env:
+  TF_IN_AUTOMATION: true
+
+jobs:
+  secrets-and-format:
+    name: Pre-commit + shellcheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+      - name: Install tools
+        run: |
+          pip install pre-commit
+          sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: Pre-commit
+        run: pre-commit run --all-files
+      - name: Shellcheck
+        run: shellcheck scripts/*.sh
+
+  python-tests:
+    name: Python tests (>80% coverage)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: pytest
+
+  policy:
+    name: Policy-as-code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: python3 -m tools.policy_check terraform/terraform.tfvars.example
+      - run: python3 -m tools.registry workers/registry.json.example
+
+  terraform-validate:
+    name: Terraform validate + Checkov
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+      - name: Init (local backend)
+        working-directory: terraform
+        run: terraform init -backend=false
+      - name: Validate
+        working-directory: terraform
+        run: terraform validate
+      - name: Checkov
+        run: |
+          pip install checkov
+          checkov -d terraform --framework terraform --quiet --compact
+
+  registry-schema:
+    name: Registry JSON schema
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y jq
+      - run: jq empty workers/registry.json.example

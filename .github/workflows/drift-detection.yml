@@ -1,0 +1,44 @@
+name: Drift detection
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+env:
+  TF_IN_AUTOMATION: true
+
+jobs:
+  drift:
+    name: Nightly terraform plan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+      - name: Check secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::warning::Skipping drift check — CLOUDFLARE_API_TOKEN not set"
+            exit 0
+          fi
+      - name: Plan
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        working-directory: terraform
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          TF_VAR_cloudflare_api_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          TF_VAR_account_id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TF_VAR_zone_name: ${{ secrets.CLOUDFLARE_ZONE_NAME }}
+          TF_VAR_email_destination: ${{ secrets.EMAIL_DESTINATION }}
+        run: |
+          terraform init -backend=false
+          terraform plan -input=false -detailed-exitcode -no-color || code=$?
+          if [ "${code:-0}" -eq 2 ]; then
+            echo "::warning::Drift detected — non-empty terraform plan"
+            exit 0
+          fi
+          exit ${code:-0}

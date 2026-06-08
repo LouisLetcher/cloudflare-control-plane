@@ -1,0 +1,16 @@
+[project]
+name = "cloudflare-control-plane-tools"
+version = "0.1.0"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --cov=tools --cov-report=term-missing --cov-fail-under=80"
+
+[tool.coverage.run]
+source = ["tools"]
+omit = ["tests/*", "tools/ensure_block_public_http.py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

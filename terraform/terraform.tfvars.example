@@ -1,0 +1,47 @@
+account_id    = "REPLACE_WITH_ACCOUNT_ID"
+zone_name     = "example.com"
+environment   = "production"
+email_destination = "you@gmail.com"
+
+custom_email_addresses = [
+  { local_part = "hello", name = "Public contact", priority = 10 },
+  { local_part = "alerts", name = "Automation alerts", priority = 20, route_to_worker = false },
+  { local_part = "inbound", name = "Email router ingress", priority = 30, route_to_worker = true },
+]
+
+enable_dmarc_reports = true
+enable_tls_reports   = false
+enable_catch_all     = false
+
+worker_subdomains = []
+
+shared_kv_namespaces = ["APP_STATE"]
+
+# If an app already created APP_STATE via wrangler, adopt it:
+import_kv_namespace_ids = {
+  # "APP_STATE" = "your-existing-kv-id"
+}
+
+enable_access     = false
+admin_emails      = []
+access_admin_paths = ["/poll", "/admin"]
+
+enable_email_router_worker = false
+email_router_worker_name   = "email-router"
+
+enable_logpush  = false
+logpush_bucket  = ""
+
+enable_www_redirect = false
+staging_zone_name   = ""
+
+# Preserve existing DNS / email when adopting a live zone:
+manage_apex_dns                  = false
+manage_www_dns                   = false
+manage_mta_sts_dns               = false
+manage_dmarc_dns                 = false
+manage_zone_settings             = true
+manage_email_routing             = true
+manage_email_destination_address = false
+manage_security_rulesets         = false
+block_public_http                = true

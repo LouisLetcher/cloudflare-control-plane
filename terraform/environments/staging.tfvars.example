@@ -1,0 +1,18 @@
+account_id        = "REPLACE_WITH_ACCOUNT_ID"
+zone_name         = "staging.example.com"
+environment       = "staging"
+email_destination = "you@gmail.com"
+
+custom_email_addresses = [
+  { local_part = "test", name = "Staging test inbox" },
+]
+
+worker_subdomains        = ["flex-staging"]
+shared_kv_namespaces     = ["APP_STATE_STAGING"]
+import_kv_namespace_ids  = {}
+enable_access            = false
+admin_emails             = []
+enable_email_router_worker = false
+enable_logpush           = false
+enable_catch_all         = false
+staging_zone_name        = ""

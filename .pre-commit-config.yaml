@@ -1,0 +1,41 @@
+default_install_hook_types:
+  - pre-commit
+
+repos:
+  - repo: https://github.com/mongodb/kingfisher
+    rev: v1.102.0
+    hooks:
+      - id: kingfisher-auto
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+        args: [--allow-multiple-documents]
+      - id: check-json
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: [--maxkb=512]
+
+  - repo: local
+    hooks:
+      - id: block-secrets-and-runtime
+        name: block secrets and local runtime files
+        entry: scripts/pre-commit-block-secrets.sh
+        language: script
+        pass_filenames: false
+      - id: terraform-fmt
+        name: terraform fmt
+        entry: bash -c 'terraform -chdir=terraform fmt -check -recursive'
+        language: system
+        pass_filenames: false
+        files: ^terraform/
+      - id: python-tools-tests
+        name: python tools tests
+        entry: bash -c 'python3 -m venv .venv 2>/dev/null; .venv/bin/pip install -q -r requirements-dev.txt; .venv/bin/pytest -q'
+        language: system
+        pass_filenames: false
+        files: ^(tools/|tests/)

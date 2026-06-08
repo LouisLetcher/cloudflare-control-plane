@@ -1,0 +1,20 @@
+{
+  "workers": [
+    {
+      "name": "cron-worker",
+      "repo_path": "${CF_CONTROL_PLANE_ROOT}/examples/cron-worker",
+      "subdomain": "app",
+      "kv_binding": "APP_STATE",
+      "wrangler_config": "wrangler.jsonc",
+      "notes": "Reference cron worker. Run scripts/sync-kv-wrangler.sh after terraform apply."
+    },
+    {
+      "name": "email-router",
+      "repo_path": "${CF_CONTROL_PLANE_ROOT}/workers/email-router",
+      "subdomain": "mail",
+      "kv_binding": "EMAIL_ROUTER_STATE",
+      "wrangler_config": "wrangler.jsonc",
+      "notes": "Inbound email → webhook JSON. Enable route_to_worker in tfvars after deploy."
+    }
+  ]
+}

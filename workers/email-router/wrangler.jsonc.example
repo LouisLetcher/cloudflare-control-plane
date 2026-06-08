@@ -1,0 +1,10 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "email-router",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-03-01",
+  "observability": { "enabled": true },
+  "kv_namespaces": [
+    { "binding": "STATE", "id": "REPLACE_EMAIL_ROUTER_STATE_KV_ID" }
+  ]
+}

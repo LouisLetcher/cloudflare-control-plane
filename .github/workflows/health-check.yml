@@ -1,0 +1,19 @@
+# Self-healing stub: checks zone/email health and opens remediation hints.
+# Phase 4 — extend with Cursor SDK or GitHub issue creation.
+
+name: Health check
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Drift + policy gate
+        run: |
+          echo "Run locally: bash scripts/preflight.sh && bash scripts/verify-zone.sh"
+          echo "On failure: review terraform plan and docs/DR-RUNBOOK.md"

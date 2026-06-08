@@ -1,0 +1,48 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+!.env.cloudflare.example
+.env.cloudflare
+terraform/terraform.tfvars
+terraform/*.auto.tfvars
+terraform/backend.hcl
+terraform/imports.tf
+terraform/.terraform/
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+terraform/crash.log
+terraform/override.tf
+terraform/override.tf.json
+terraform/*_override.tf
+terraform/*_override.tf.json
+
+# Worker runtime
+.wrangler/
+.dev.vars
+node_modules/
+wrangler.jsonc
+workers/email-router/wrangler.jsonc
+examples/cron-worker/wrangler.jsonc
+
+# Local registry
+workers/registry.json
+
+# Local Kingfisher output
+kingfisher*.sarif
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+
+# Terraform plan artifacts
+terraform/tfplan
+terraform/*.tfplan
