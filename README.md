@@ -54,6 +54,10 @@ For an **email-only zone** (no public website): keep `manage_apex_dns = false`, 
 
 `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_ZONE_NAME`, `EMAIL_DESTINATION`
 
+## Support
+
+If this project helps you, you can [buy me a coffee](https://buymeacoffee.com/jwrcbp9pbvc).
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
